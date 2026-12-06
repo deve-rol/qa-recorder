@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/QARecorder/QARecorder.csproj" />
+    <Project Path="src/RecorderCheck/RecorderCheck.csproj" />
+    <Project Path="src/RecorderCore/RecorderCore.csproj" />
+    <Project Path="src/RecorderSelfTest/RecorderSelfTest.csproj" />
+    <Project Path="src/RecorderWindows/RecorderWindows.csproj" />
+  </Folder>
+</Solution>

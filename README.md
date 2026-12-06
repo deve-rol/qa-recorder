@@ -4,6 +4,8 @@
 
 Требования: macOS 14 Sonoma или новее, Apple Silicon или Intel.
 
+Версия для Windows 10 и 11 лежит в папке [windows/](windows/): описание и сборка — в [windows/README.md](windows/README.md), инструкция для пользователей — в [windows/docs/Инструкция.html](windows/docs/Инструкция.html).
+
 ## Установка
 
 1. Распакуйте `QA-Recorder-<версия>.zip` и перетащите **QA Recorder** в «Программы».

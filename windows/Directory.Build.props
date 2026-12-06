@@ -1,0 +1,11 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.3.1</Version>
+    <!-- The version is the one given to the build; a commit hash next to it says nothing to a user. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>ru</SatelliteResourceLanguages>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- QARecorder.exe: the application itself. The window is WPF built in code (no XAML: every
+       name is checked by the compiler, which matters for code that is written on a Mac and
+       first run on somebody else's Windows). The tray icon comes from Windows Forms. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>QARecorder</AssemblyName>
+    <RootNamespace>QARecorder.App</RootNamespace>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Drawn by tools/make-icon.swift. Windows shows it in Explorer, on the taskbar and in the window title. -->
+    <ApplicationIcon>AppIcon.ico</ApplicationIcon>
+    <!-- What Explorer (file properties) and Task Manager show. -->
+    <Product>QA Recorder</Product>
+    <AssemblyTitle>QA Recorder</AssemblyTitle>
+    <Description>Запись экрана для QA</Description>
+    <Company>QA Tools</Company>
+    <Copyright>Запись экрана для QA</Copyright>
+    <!-- WPF0001: the Windows 11 look (ThemeMode) is still marked as a preview API.
+         WFO0003: Windows Forms wants the DPI setting out of the manifest; WPF needs it there. -->
+    <NoWarn>$(NoWarn);WPF0001;WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Windows Forms is used in one file only; its names must not collide with WPF's everywhere else. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <!-- WPF projects leave it out of the implicit usings. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RecorderCore\RecorderCore.csproj" />
+    <ProjectReference Include="..\RecorderWindows\RecorderWindows.csproj" />
+  </ItemGroup>
+</Project>

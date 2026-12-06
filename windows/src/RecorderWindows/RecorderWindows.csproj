@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Everything that talks to Windows: screen capture (Windows.Graphics.Capture), the H.264
+       encoder (Media Foundation), monitors. Builds on any OS, runs on Windows 10 2004+ / 11. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>QARecorder.Win</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TerraFX.Interop.Windows" Version="10.0.26100.*" />
+    <ProjectReference Include="..\RecorderCore\RecorderCore.csproj" />
+  </ItemGroup>
+</Project>

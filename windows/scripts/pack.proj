@@ -1,0 +1,8 @@
+<!-- Packs a folder into a zip with the zip writer of .NET, which marks file names as UTF-8:
+     Windows Explorer then shows Russian names correctly (the zip tools of macOS do not mark them).
+       dotnet msbuild pack.proj -p:Source=<folder> -p:Destination=<file.zip> -->
+<Project>
+  <Target Name="Pack">
+    <ZipDirectory SourceDirectory="$(Source)" DestinationFile="$(Destination)" Overwrite="true" />
+  </Target>
+</Project>

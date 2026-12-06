@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- QARecorderCheck.exe: a console tool that checks on a real Windows computer everything the
+       Mac cannot run: the H.264 encoder, crash safety, screen capture. Double-click it and send
+       back the report it writes. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>QARecorderCheck</AssemblyName>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>QARecorder.Check</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>QA Recorder</Product>
+    <AssemblyTitle>QA Recorder — проверка</AssemblyTitle>
+    <Company>QA Tools</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RecorderCore\RecorderCore.csproj" />
+    <ProjectReference Include="..\RecorderWindows\RecorderWindows.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The core self-test is compiled in, so the same checks run on Windows too. -->
+    <Compile Include="..\RecorderSelfTest\CoreSelfTest.cs" Link="Core\CoreSelfTest.cs" />
+    <Compile Include="..\RecorderSelfTest\AppSelfTest.cs" Link="Core\AppSelfTest.cs" />
+    <Compile Include="..\RecorderSelfTest\Fakes.cs" Link="Core\Fakes.cs" />
+    <Compile Include="..\RecorderSelfTest\ReplayEncoder.cs" Link="Core\ReplayEncoder.cs" />
+    <EmbeddedResource Include="..\RecorderSelfTest\Fixtures\screen-320x200.h264frames" LogicalName="screen-320x200.h264frames" />
+  </ItemGroup>
+</Project>

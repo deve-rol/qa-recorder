@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --ink: #1b1d22; --soft: #5b6270; --line: #d9dce3; --card: #f4f5f8; --accent: #0067c0; --warn: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --ink: #e8eaf0; --soft: #a3aab8; --line: #3a3e48; --card: #24272e; --accent: #6cb6ff; --warn: #ff8a80; } body { background: #17191e; } }
+body { font: 16px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); max-width: 780px; margin: 0 auto; padding: 32px 24px 64px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 4px; }
+h2 { font-size: 21px; margin: 40px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 26px 0 6px; }
+p, ul, ol { margin: 10px 0; }
+li { margin: 6px 0; }
+.lead { color: var(--soft); margin-top: 0; }
+code, kbd { font: 14px/1.3 Consolas, "Cascadia Mono", Menlo, monospace; }
+code { background: var(--card); border-radius: 4px; padding: 1px 5px; }
+kbd { display: inline-block; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; background: var(--card); white-space: nowrap; }
+pre { background: var(--card); border-radius: 8px; padding: 12px 16px; overflow-x: auto; font: 14px/1.45 Consolas, "Cascadia Mono", Menlo, monospace; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--soft); font-weight: 600; font-size: 14px; }
+.note { background: var(--card); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 14px 0; }
+.note.warn { border-left-color: var(--warn); }
+.steps { list-style: none; padding: 0; counter-reset: step var(--from, 0); }
+.steps li { counter-increment: step; border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 10px 44px; margin: 8px 0; position: relative; }
+.steps li input { position: absolute; left: 14px; top: 13px; width: 18px; height: 18px; margin: 0; }
+.steps li b::before { content: counter(step) ". "; }
+.steps li .expect { display: block; color: var(--soft); margin-top: 3px; }
+footer { margin-top: 48px; color: var(--soft); font-size: 14px; }
+@media print { body { max-width: none; padding: 0; font-size: 12pt; } h2 { break-after: avoid; } .steps li { break-inside: avoid; } }

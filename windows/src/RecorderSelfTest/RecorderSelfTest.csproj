@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Self-check of RecorderCore on a simulated clock with a fake encoder. Runs on any OS. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>QARecorder.SelfTest</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Fixtures\screen-320x200.h264frames" LogicalName="screen-320x200.h264frames" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\RecorderCore\RecorderCore.csproj" />
+  </ItemGroup>
+</Project>

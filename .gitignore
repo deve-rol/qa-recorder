@@ -1,0 +1,9 @@
+# The signing certificate of the macOS build, with its private key. Keep the folder, never publish it.
+.signing/
+
+# Build output: Swift's intermediate files, and the app and zip made by scripts/build-app.sh.
+.build/
+build/
+
+# Finder's folder settings.
+.DS_Store
